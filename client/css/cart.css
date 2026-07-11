@@ -1,0 +1,20 @@
+/* ===== CART & CHECKOUT STYLES ===== */
+.cart-summary {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:1.5rem;
+}
+.cart-summary .summary-row { display:flex; justify-content:space-between; padding:.5rem 0; color:var(--muted); }
+.cart-summary .summary-row.total { border-top:1px solid var(--border); padding-top:1rem; margin-top:.5rem; color:var(--text); font-weight:700; font-size:1.1rem; }
+.coupon-section { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.25rem; }
+
+/* Payment Methods */
+.payment-option {
+  display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem;
+  background:var(--surface); border:2px solid var(--border);
+  border-radius:var(--r-md); cursor:pointer; transition:var(--ease); margin-bottom:.75rem;
+}
+.payment-option:hover { border-color:var(--primary); background:var(--surface-light); }
+.payment-option.active { border-color:var(--primary); background:rgba(108,99,255,.05); }
+.payment-option i { font-size:1.5rem; color:var(--primary); }
+.payment-option .payment-label { font-weight:600; }
+.payment-option .payment-desc { font-size:.8rem; color:var(--muted); }

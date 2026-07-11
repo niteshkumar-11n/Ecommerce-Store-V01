@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | ShopEase</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-bag-fill"></i> ShopEase</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link position-relative" href="cart.html"><i class="bi bi-cart3"></i> Cart <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge" style="display:none;">0</span></a></li>
+        <li class="nav-item nav-login-link"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item nav-user-dropdown" style="display:none;"><div class="dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> <span class="nav-user-name"></span></a><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="profile.html">Dashboard</a></li><li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li></ul></div></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h2><i class="bi bi-grid-fill"></i> All Products</h2>
+    <p id="resultCount">Loading products...</p>
+  </div>
+</div>
+
+<div class="container mt-4 mb-5">
+  <!-- Filters -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="position-relative">
+        <i class="bi bi-search position-absolute" style="left:15px;top:50%;transform:translateY(-50%);color:var(--muted);"></i>
+        <input type="text" class="form-control" id="searchInput" placeholder="Search products..." style="padding-left:45px;border-radius:var(--r-pill);">
+      </div>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" id="categoryFilter" style="border-radius:var(--r-pill);">
+        <option value="all">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Home & Living">Home & Living</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" id="sortFilter" style="border-radius:var(--r-pill);">
+        <option value="">Sort By</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="name">Name A-Z</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <div class="d-flex gap-2">
+        <input type="number" class="form-control" id="minPrice" placeholder="Min ₹" style="border-radius:var(--r-pill);">
+        <input type="number" class="form-control" id="maxPrice" placeholder="Max ₹" style="border-radius:var(--r-pill);">
+        <button class="btn btn-primary" id="applyPrice" style="border-radius:var(--r-pill);"><i class="bi bi-funnel"></i></button>
+      </div>
+    </div>
+  </div>
+  <!-- Product Grid -->
+  <div class="row g-4" id="productsContainer"></div>
+  <!-- Pagination -->
+  <div class="mt-4" id="pagination"></div>
+</div>
+
+<footer>
+  <div class="container"><div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;"><p class="mb-0">&copy; 2026 ShopEase. All rights reserved.</p></div></div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

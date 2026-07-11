@@ -1,0 +1,40 @@
+/* ===== PRODUCT PAGE STYLES ===== */
+.product-card .discount-badge {
+  position:absolute; top:12px; left:12px;
+  background:var(--grad2); color:#fff; padding:4px 10px;
+  border-radius:var(--r-pill); font-size:.75rem; font-weight:700;
+}
+.discount-badge-inline {
+  background:rgba(255,107,107,.15); color:var(--danger);
+  padding:2px 8px; border-radius:var(--r-pill); font-size:.8rem; font-weight:600;
+}
+.wishlist-btn {
+  position:absolute; top:12px; right:12px;
+  background:rgba(10,10,15,.6); backdrop-filter:blur(10px);
+  border:1px solid var(--border); color:var(--muted);
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:var(--ease); font-size:1rem;
+}
+.wishlist-btn:hover, .wishlist-btn.active { color:var(--danger); border-color:var(--danger); background:rgba(255,107,107,.1); }
+.original-price { text-decoration:line-through; color:var(--muted); font-size:.9rem; margin-left:.5rem; }
+.brand-text { color:var(--muted); font-size:.8rem; margin-bottom:.3rem; }
+.price-section { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+
+/* Product Detail */
+.product-thumb { width:70px; height:70px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid var(--border); transition:var(--ease); margin:4px; }
+.product-thumb:hover, .product-thumb.active { border-color:var(--primary); }
+
+/* Product Image Zoom */
+.product-img-wrapper { position:relative; overflow:hidden; border-radius:var(--r-lg); }
+.product-img-wrapper img { transition:transform .3s ease; }
+.product-img-wrapper:hover img { transform:scale(1.1); }
+
+/* Reviews */
+.review-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-md); padding:1rem 1.25rem;
+}
+
+/* Related Products */
+.product-card h6 { font-weight:600; font-size:.95rem; color:var(--text); margin-bottom:.3rem; }

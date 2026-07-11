@@ -1,0 +1,39 @@
+const mongoose = require('mongoose');
+
+const orderSchema = new mongoose.Schema({
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  orderItems: [{
+    name: { type: String, required: true },
+    quantity: { type: Number, required: true },
+    image: { type: String, required: true },
+    price: { type: Number, required: true },
+    product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true }
+  }],
+  shippingAddress: {
+    fullName: { type: String, required: true },
+    address: { type: String, required: true },
+    city: { type: String, required: true },
+    state: { type: String, default: '' },
+    postalCode: { type: String, required: true },
+    country: { type: String, required: true },
+    phone: { type: String, default: '' }
+  },
+  paymentMethod: { type: String, required: true, enum: ['cod', 'upi', 'card'], default: 'cod' },
+  subtotal: { type: Number, required: true, default: 0 },
+  gst: { type: Number, default: 0 },
+  deliveryCharge: { type: Number, default: 0 },
+  discount: { type: Number, default: 0 },
+  totalPrice: { type: Number, required: true, default: 0 },
+  couponCode: { type: String, default: '' },
+  status: {
+    type: String,
+    enum: ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'],
+    default: 'Pending'
+  },
+  isPaid: { type: Boolean, default: false },
+  paidAt: { type: Date },
+  isDelivered: { type: Boolean, default: false },
+  deliveredAt: { type: Date }
+}, { timestamps: true });
+
+module.exports = mongoose.model('Order', orderSchema);

@@ -1,0 +1,47 @@
+/* ===== DASHBOARD & ADMIN STYLES ===== */
+.dashboard-sidebar {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:1rem; position:sticky; top:80px;
+}
+.dashboard-sidebar .nav-link {
+  color:var(--muted); padding:.75rem 1rem; border-radius:var(--r-sm);
+  transition:var(--ease); font-weight:500; display:flex; align-items:center; gap:.75rem;
+}
+.dashboard-sidebar .nav-link:hover { color:var(--text); background:var(--surface-light); }
+.dashboard-sidebar .nav-link.active { color:var(--primary); background:rgba(108,99,255,.1); font-weight:600; }
+.dashboard-sidebar .nav-link i { font-size:1.1rem; width:20px; text-align:center; }
+.dashboard-sidebar .sidebar-divider { border-top:1px solid var(--border); margin:.75rem 0; }
+
+/* Tab content */
+.tab-content { display:none; }
+.tab-content.active { display:block; animation:fadeInUp .3s ease-out; }
+
+/* Stat Cards */
+.stat-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:1.5rem; text-align:center; transition:var(--ease);
+}
+.stat-card:hover { border-color:var(--primary); box-shadow:var(--glow); transform:translateY(-3px); }
+.stat-card .stat-icon { font-size:2rem; margin-bottom:.5rem; }
+.stat-card .stat-value { font-size:1.8rem; font-weight:800; background:var(--grad1); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.stat-card .stat-label { color:var(--muted); font-size:.85rem; font-weight:500; }
+
+/* Profile Card */
+.profile-info-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:2rem; text-align:center;
+}
+.profile-avatar {
+  width:80px; height:80px; border-radius:50%;
+  background:var(--grad1); display:flex; align-items:center; justify-content:center;
+  font-size:2rem; color:#fff; margin:0 auto 1rem; font-weight:700;
+}
+
+/* Pagination */
+.pagination .page-link {
+  background:var(--surface); border:1px solid var(--border); color:var(--muted);
+  transition:var(--ease); border-radius:var(--r-sm); margin:0 2px;
+}
+.pagination .page-link:hover { background:var(--surface-light); color:var(--text); border-color:var(--primary); }
+.pagination .page-item.active .page-link { background:var(--primary); border-color:var(--primary); color:#fff; }
+.pagination .page-item.disabled .page-link { background:var(--bg); color:var(--muted); opacity:.5; }

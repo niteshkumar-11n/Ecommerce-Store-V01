@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase - Premium online shopping for electronics, fashion, accessories and more.">
+  <title>ShopEase - Shop Smarter, Live Better</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-bag-fill"></i> ShopEase</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html"><i class="bi bi-grid"></i> Products</a></li>
+        <li class="nav-item"><a class="nav-link position-relative" href="cart.html"><i class="bi bi-cart3"></i> Cart <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge" style="display:none;">0</span></a></li>
+        <li class="nav-item nav-login-link"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> Login</a></li>
+        <li class="nav-item nav-register-link"><a class="btn btn-primary btn-sm ms-2" href="register.html">Register</a></li>
+        <li class="nav-item nav-user-dropdown" style="display:none;">
+          <div class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> <span class="nav-user-name"></span></a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+              <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a></li>
+              <li><hr class="dropdown-divider" style="border-color:var(--border);"></li>
+              <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item nav-admin-link" style="display:none;"><a class="btn btn-outline-primary btn-sm ms-2" href="profile.html"><i class="bi bi-shield-lock"></i> Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 animate-fade-in">
+        <h1>Shop Smarter,<br><span>Live Better</span></h1>
+        <p class="my-4">Discover amazing deals on electronics, fashion, accessories and much more. Premium quality at prices that make you smile.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="products.html" class="btn btn-primary btn-lg"><i class="bi bi-rocket-takeoff"></i> Explore Now</a>
+          <a href="#categories" class="btn btn-outline-light btn-lg"><i class="bi bi-grid-3x3"></i> Categories</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center mt-4 mt-lg-0 animate-fade-in animate-fade-in-delay-2">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&h=400&fit=crop" class="img-fluid rounded" alt="Shopping" style="max-height:400px;border:1px solid var(--border);box-shadow:var(--shadow);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="container py-5" id="categories">
+  <h2 class="section-title">Shop by Category</h2>
+  <p class="section-subtitle">Browse our curated collections</p>
+  <div class="row g-4">
+    <div class="col-6 col-md-3"><a href="products.html?category=Electronics" class="text-decoration-none"><div class="category-card"><span class="emoji">📱</span><h5>Electronics</h5></div></a></div>
+    <div class="col-6 col-md-3"><a href="products.html?category=Fashion" class="text-decoration-none"><div class="category-card"><span class="emoji">👕</span><h5>Fashion</h5></div></a></div>
+    <div class="col-6 col-md-3"><a href="products.html?category=Accessories" class="text-decoration-none"><div class="category-card"><span class="emoji">⌚</span><h5>Accessories</h5></div></a></div>
+    <div class="col-6 col-md-3"><a href="products.html?category=Home+%26+Living" class="text-decoration-none"><div class="category-card"><span class="emoji">🏠</span><h5>Home & Living</h5></div></a></div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="container py-5">
+  <h2 class="section-title">⭐ Featured Products</h2>
+  <p class="section-subtitle">Handpicked products just for you</p>
+  <div class="row g-4" id="featured-products"></div>
+</section>
+
+<!-- Trending Products -->
+<section class="container py-5">
+  <h2 class="section-title">🔥 Trending Now</h2>
+  <p class="section-subtitle">What everyone's buying</p>
+  <div class="row g-4" id="trending-products"></div>
+</section>
+
+<!-- Latest Products -->
+<section class="container py-5">
+  <h2 class="section-title">🆕 Latest Arrivals</h2>
+  <p class="section-subtitle">Fresh from the warehouse</p>
+  <div class="row g-4" id="latest-products"></div>
+  <div class="text-center mt-5">
+    <a href="products.html" class="btn btn-outline-primary btn-lg"><i class="bi bi-grid"></i> View All Products</a>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="container text-center">
+    <h2>Stay in the Loop</h2>
+    <p>Subscribe for exclusive deals and latest product drops.</p>
+    <div class="row justify-content-center mt-4">
+      <div class="col-md-5">
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="Enter your email">
+          <button class="btn btn-primary"><i class="bi bi-send"></i> Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><i class="bi bi-bag-fill"></i> ShopEase</div>
+        <p class="footer-desc">Your one-stop destination for premium electronics, fashion, and accessories at unbeatable prices.</p>
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-title">Quick Links</h6>
+        <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="cart.html">Cart</a></li><li><a href="profile.html">Dashboard</a></li></ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-title">Account</h6>
+        <ul class="footer-links"><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li><li><a href="wishlist.html">Wishlist</a></li></ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-title">Contact</h6>
+        <ul class="footer-links">
+          <li><i class="bi bi-envelope me-2"></i> support@shopease.com</li>
+          <li><i class="bi bi-telephone me-2"></i> +91 98765 43210</li>
+          <li><i class="bi bi-geo-alt me-2"></i> Mumbai, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="mb-0">&copy; 2026 ShopEase. All rights reserved. Built with <i class="bi bi-heart-fill" style="color:var(--danger);"></i></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
